@@ -40,7 +40,7 @@ the package from GitHub, builds it in an isolated environment (provisioning a
 compatible Python automatically), and runs the `coinvest-mcp` entry point:
 
 ```bash
-uvx --from git+https://github.com/LiquidMax-dev/co-invest-public.git coinvest-mcp
+uvx --from git+https://github.com/liquid-public/coinvest-mcp.git coinvest-mcp
 ```
 
 The server speaks MCP over stdio, so it's normally launched by your MCP client
@@ -50,21 +50,21 @@ interactively. The command above is the same one you put in the client config.
 Pin to a branch or tag by appending `@<ref>`:
 
 ```bash
-uvx --from git+https://github.com/LiquidMax-dev/co-invest-public.git@main coinvest-mcp
+uvx --from git+https://github.com/liquid-public/coinvest-mcp.git@main coinvest-mcp
 ```
 
 To install it once as a persistent tool on your `PATH` (so the command is just
 `coinvest-mcp`), use `uv tool` instead:
 
 ```bash
-uv tool install git+https://github.com/LiquidMax-dev/co-invest-public.git
+uv tool install git+https://github.com/liquid-public/coinvest-mcp.git
 uv tool upgrade coinvest-mcp   # pull a newer version later
 ```
 
 > [!NOTE]
 > `uvx` caches the build. After the backend ships changes that only affect this
 > client, force a rebuild with
-> `uvx --refresh --from git+https://github.com/LiquidMax-dev/co-invest-public.git coinvest-mcp`.
+> `uvx --refresh --from git+https://github.com/liquid-public/coinvest-mcp.git coinvest-mcp`.
 
 ## Configuration
 
@@ -93,7 +93,7 @@ on demand and passes configuration through `env`.
 claude mcp add coinvest \
   --env COINVEST_URL=https://coinvest.liquid.trade \
   --env COINVEST_MCP_TOKEN=your-token-here \
-  -- uvx --from git+https://github.com/LiquidMax-dev/co-invest-public.git coinvest-mcp
+  -- uvx --from git+https://github.com/liquid-public/coinvest-mcp.git coinvest-mcp
 ```
 
 Add `--env COINVEST_READONLY=1` for a read-only setup.
@@ -107,7 +107,7 @@ Add `--env COINVEST_READONLY=1` for a read-only setup.
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/LiquidMax-dev/co-invest-public.git",
+        "git+https://github.com/liquid-public/coinvest-mcp.git",
         "coinvest-mcp"
       ],
       "env": {
@@ -131,8 +131,8 @@ For a read-only setup, add `"COINVEST_READONLY": "1"` to `env`.
 Clone the repo for local development, then sync and test:
 
 ```bash
-git clone https://github.com/LiquidMax-dev/co-invest-public.git
-cd co-invest-public
+git clone https://github.com/liquid-public/coinvest-mcp.git
+cd coinvest-mcp
 uv sync
 uv run pytest
 ```
@@ -141,7 +141,7 @@ Run your local checkout directly (point the client at this command to test
 changes before pushing):
 
 ```bash
-uv run --directory /path/to/co-invest-public coinvest-mcp
+uv run --directory /path/to/coinvest-mcp coinvest-mcp
 ```
 
 ## Safety
